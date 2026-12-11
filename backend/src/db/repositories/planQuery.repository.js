@@ -13,6 +13,7 @@ import {
 } from '../../occurrences/occurrenceSql.js';
 import { normalizeFeverPrice } from '../../fever/publicationPolicy.js';
 import { boundingBox } from '../../location/distance.js';
+import { CHRISTMAS_THEME } from '../../../../shared/seasons/christmasSeason.js';
 
 const QUALITY_THRESHOLD = 35;
 
@@ -131,6 +132,12 @@ export class PlanQueryRepository {
         instr(normalize_location(p.venue_name), normalize_location(?)) > 0
       )`);
       parameters.push(filters.q, filters.q, filters.q, filters.q);
+    }
+    if (filters.theme === CHRISTMAS_THEME) {
+      clauses.push(`is_christmas_plan(
+        p.title_ca, p.title_es, p.original_title, p.subtitle_ca, p.subtitle_es,
+        p.description_ca, p.description_es, p.original_description
+      ) = 1`);
     }
     const equalFilters = [
       ['province', 'p.province'],

@@ -4,6 +4,7 @@ import { TensPlaHorizontalLogo } from '../assets/brand/TensPlaLogos.jsx';
 import { Header } from './Header.jsx';
 import { ScrollManager } from './ScrollManager.jsx';
 import { LOCAL_AGENDAS_PATHS, localAgendasPath } from '../config/localAgendas.js';
+import { CHRISTMAS_PATHS } from '../config/christmas.js';
 import { FAVORITES_PATHS, favoritesPath } from '../utils/favoritesPath.js';
 import { uiLanguage } from '../utils/language.js';
 
@@ -53,6 +54,7 @@ export function Layout() {
     || pathname === '/widget'
     || FAVORITES_PATHS.includes(pathname)
     || LOCAL_AGENDAS_PATHS.includes(pathname)
+    || CHRISTMAS_PATHS.includes(pathname)
     || pathname.startsWith('/plans/');
   return (
     <div className={`site-shell${showMobileNav ? ' has-mobile-nav' : ''}`}>

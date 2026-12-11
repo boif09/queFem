@@ -50,6 +50,17 @@ La infraestructura de producción es parcialmente externa a Git. «Confirmado» 
   meses y vacía los identificadores de clic ya guardados; falta ejecutarlo y programarlo en producción
   ([`DEPLOYMENT.md`](DEPLOYMENT.md)). Sigue abierto el NIF y domicilio del aviso legal (LSSI art. 10).
 
+- Plans de Nadal (2026-12-11, **implementado en local, pendiente de commit y despliegue**): sección
+  estacional `/plans-de-nadal` (alias `/planes-de-navidad`), visible del 1 de diciembre al 6 de enero
+  (día natural en Catalunya; regla única en `shared/seasons/christmasSeason.js`). No hay categoría de
+  Navidad: la API acepta `theme=nadal` y un plan cuenta como navideño si su título, subtítulo o los
+  primeros 300 caracteres de la descripción contienen un término de la lista de
+  `backend/src/themes/christmas.js` (palabra completa, tolerante a acentos; «tió» solo con acento; se
+  excluye «Rafa Nadal»). Reutiliza los filtros de `/avui` (sin fecha; el rango es hoy → 6 de enero).
+  Fuera de temporada, `/plans-de-nadal` redirige a `/plans` (302 del servidor, `<Navigate>` en la app), el
+  enlace del menú y el bloque de la home desaparecen y el sitemap no la incluye. Evento Umami
+  `collection_view` con `collection: 'nadal'`. Pendiente: revisar con datos reales de producción los
+  planes que entran y los falsos positivos antes de anunciarla.
 - Agenda local recomendada (2026-11-12, **desplegada ese día**, commit `ee26606`, sin cambios en Nginx;
   comprobado en producción: bloque y logo visibles en `/plans?municipality=Terrassa`, también en la página 2): al filtrar `/plans` por el
   municipio de Terrassa, un bloque entre los resultados y la paginación, visible en todas las páginas,

@@ -8,6 +8,8 @@ import { Seo } from '../components/Seo.jsx';
 import { EmptyState, ErrorState, LoadingState } from '../components/States.jsx';
 import { homeExploreCategories } from '../config/exploreCategoryImages.js';
 import { localAgendasPath } from '../config/localAgendas.js';
+import { christmasPath } from '../config/christmas.js';
+import { christmasSeasonAt } from '../../../shared/seasons/christmasSeason.js';
 import { api } from '../services/api.js';
 import { getCataloniaQuickDateRange } from '../utils/dates.js';
 import { clearLocationPreference, formatLocationPreference, readLocationPreference } from '../utils/locationPreference.js';
@@ -149,6 +151,19 @@ export function HomePage() {
           <QuickAction className="is-weekend" label={t('home.weekendShort')} supporting={t('home.quickWeekendCopy')} to={weekendUrl} image="/images/home/quick-capdesetmana-concert.jpg" />
         </div>
       </section>
+
+      {christmasSeasonAt().active && <aside className="home-christmas" aria-labelledby="home-christmas-title">
+        <div className="container">
+          <div className="local-agenda christmas-promo">
+            <div className="local-agenda-text">
+              <p className="eyebrow dark">{t('christmas.eyebrow')}</p>
+              <h2 id="home-christmas-title">{t('christmas.title')}</h2>
+              <p>{t('christmas.homeText')}</p>
+            </div>
+            <Link className="local-agenda-cta" to={christmasPath(language)}>{t('christmas.homeCta')} <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+      </aside>}
 
       <aside className="home-location" aria-label={t('home.locationContext')}>
         <div className="container"><p><strong>{t('home.showingLocation')}</strong> {locationActive ? locationLabel : t('home.allCatalunya')}</p><div><Link to={`${changeLocationUrl}#filters`} state={{ openFilters: true }}>{t('home.changeLocation')}</Link>{locationActive && <button type="button" onClick={clearLocation}>{t('home.removeLocation')}</button>}</div></div>

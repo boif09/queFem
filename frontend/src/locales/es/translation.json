@@ -289,5 +289,13 @@
   "localAgendas.emptyHint": "Hay mucha vida local que no llega a las fuentes oficiales. Las agendas locales que recomendamos la recogen.",
   "home.localAgendasText": "Proyectos independientes y sin anuncios, hechos por gente de cada municipio, para encontrar planes que no llegan a las fuentes oficiales.",
   "home.localAgendasCta": "Ver las agendas locales",
-  "localAgenda.description.terrassa-amb-plans": "Terrassa amb plans reúne actividades de barrios, entidades y centros de la ciudad. Es un proyecto independiente, hecho desde Terrassa y sin anuncios. Su contenido está en catalán."
+  "localAgenda.description.terrassa-amb-plans": "Terrassa amb plans reúne actividades de barrios, entidades y centros de la ciudad. Es un proyecto independiente, hecho desde Terrassa y sin anuncios. Su contenido está en catalán.",
+  "nav.christmas": "Navidad",
+  "seo.christmasTitle": "Planes de Navidad en Cataluña | Tens pla?",
+  "seo.christmasDescription": "Belenes vivientes, ferias de Navidad, conciertos, tions y cabalgatas de Reyes: descubre los planes de Navidad por toda Cataluña con Tens pla?.",
+  "christmas.eyebrow": "Esta Navidad",
+  "christmas.title": "Planes de Navidad",
+  "christmas.intro": "Belenes vivientes, ferias, conciertos, tions y cabalgatas de Reyes por toda Cataluña, hasta el 6 de enero.",
+  "christmas.homeText": "Belenes, ferias de Navidad, tions, conciertos y cabalgatas de Reyes. Todo lo que pasa estas fiestas, en un solo lugar.",
+  "christmas.homeCta": "Ver los planes de Navidad"
 }

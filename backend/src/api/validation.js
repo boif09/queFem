@@ -1,11 +1,14 @@
+import { CHRISTMAS_THEME } from '../../../shared/seasons/christmasSeason.js';
+
 const PLAN_QUERY_PARAMETERS = new Set([
   'q', 'date', 'dateFrom', 'dateTo', 'province', 'comarca', 'municipality',
   'category', 'free', 'family', 'indoor', 'outdoor', 'permanent', 'kind',
-  'editorial', 'page', 'limit', 'sort', 'lang',
+  'editorial', 'theme', 'page', 'limit', 'sort', 'lang',
 ]);
 const KINDS = new Set(['event', 'place', 'route', 'beach', 'nature', 'activity']);
 const SORTS = new Set(['date', 'quality', 'title']);
 const EDITORIAL_MODES = new Set(['home-weekend', 'home-upcoming']);
+const THEMES = new Set([CHRISTMAS_THEME]);
 const LANGUAGES = new Set(['ca', 'es']);
 export const MAX_PLANS_PAGE = 200;
 
@@ -119,6 +122,8 @@ export function validatePlansQuery(query, defaultLanguage = 'ca') {
   if (editorial && (date || sort !== 'date')) {
     throw new ValidationError('El mode editorial requereix sort=date i no admet date.');
   }
+  const theme = singleString(query.theme, 'theme');
+  if (theme && !THEMES.has(theme)) throw new ValidationError('El paràmetre theme no és vàlid.');
   const categoryValue = singleString(query.category, 'category');
   const categories = categoryValue?.split(',').map((value) => value.trim()).filter(Boolean);
   if (categories?.some((category) => !/^[a-z0-9-]+$/.test(category))) {
@@ -146,6 +151,7 @@ export function validatePlansQuery(query, defaultLanguage = 'ca') {
     permanent: editorial ? 0 : permanent,
     kind,
     editorial,
+    theme,
     page: integer(query.page, 'page', 1, 1, MAX_PLANS_PAGE),
     limit: integer(query.limit, 'limit', 20, 1, 100),
     sort,

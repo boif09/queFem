@@ -102,8 +102,8 @@ export function createApp({
   });
 
   app.disable('x-powered-by');
-  app.use(createSeoRouter(repository, { templatePath: seoTemplatePath, template: seoTemplate, aliasRepository }));
-  app.use('/api/sitemap.xml', createSitemapRouter(repository));
+  app.use(createSeoRouter(repository, { templatePath: seoTemplatePath, template: seoTemplate, aliasRepository, now }));
+  app.use('/api/sitemap.xml', createSitemapRouter(repository, { now }));
   app.use('/api/media', createMediaRouter({
     repository: imageRepository, proxy: imageProxy, enabled: ticketmasterImagesEnabled,
     feverProxy, feverEnabled: feverImagesEnabled, gencatProxy, gencatEnabled: gencatImagesEnabled,

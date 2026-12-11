@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { christmasSeasonAt } from '../../../shared/seasons/christmasSeason.js';
 
 const PUBLIC_ORIGIN = 'https://tenspla.cat';
 
@@ -16,7 +17,7 @@ export function buildSitemapXml(urls) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 }
 
-export function createSitemapRouter(repository) {
+export function createSitemapRouter(repository, { now = () => new Date() } = {}) {
   const router = Router();
   router.get('/', (request, response) => {
     const urls = [
@@ -27,6 +28,7 @@ export function createSitemapRouter(repository) {
       `${PUBLIC_ORIGIN}/fonts`,
       `${PUBLIC_ORIGIN}/widget`,
       `${PUBLIC_ORIGIN}/agendes-locals`,
+      ...(christmasSeasonAt(now()).active ? [`${PUBLIC_ORIGIN}/plans-de-nadal`] : []),
       ...repository.findSitemapPlanIds().map((id) => `${PUBLIC_ORIGIN}/plans/${id}`),
     ];
     response.type('application/xml').send(buildSitemapXml(urls));

@@ -5,6 +5,8 @@ import { TensPlaHorizontalLogo } from '../assets/brand/TensPlaLogos.jsx';
 import { useFavorites } from '../utils/favorites.js';
 import { favoritesPath } from '../utils/favoritesPath.js';
 import { uiLanguage } from '../utils/language.js';
+import { christmasPath } from '../config/christmas.js';
+import { christmasSeasonAt } from '../../../shared/seasons/christmasSeason.js';
 
 function FavoritesLink() {
   const { t, i18n } = useTranslation();
@@ -26,7 +28,8 @@ function FavoritesLink() {
 }
 
 export function Header() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const christmas = christmasSeasonAt().active;
   const navClass = ({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`;
   return (
     <header className="site-header">
@@ -38,6 +41,7 @@ export function Header() {
           <NavLink className={navClass} to="/">{t('nav.home')}</NavLink>
           <NavLink className={navClass} to="/avui">{t('nav.today')}</NavLink>
           <NavLink className={navClass} to="/cap-de-setmana">{t('nav.weekend')}</NavLink>
+          {christmas && <NavLink className={navClass} to={christmasPath(uiLanguage(i18n))}>{t('nav.christmas')}</NavLink>}
           <NavLink className={navClass} to="/plans">{t('nav.explore')}</NavLink>
           <NavLink className={navClass} to="/widget">{t('nav.widget')}</NavLink>
         </nav>

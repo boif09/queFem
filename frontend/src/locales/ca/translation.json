@@ -289,5 +289,13 @@
   "localAgendas.emptyHint": "Hi ha molta vida local que no arriba a les fonts oficials. Les agendes locals que recomanem la recullen.",
   "home.localAgendasText": "Projectes independents i sense anuncis, fets per gent de cada municipi, per trobar plans que no arriben a les fonts oficials.",
   "home.localAgendasCta": "Veure les agendes locals",
-  "localAgenda.description.terrassa-amb-plans": "Terrassa amb plans recull activitats de barris, entitats i centres de la ciutat. És un projecte independent, fet des de Terrassa i sense anuncis."
+  "localAgenda.description.terrassa-amb-plans": "Terrassa amb plans recull activitats de barris, entitats i centres de la ciutat. És un projecte independent, fet des de Terrassa i sense anuncis.",
+  "nav.christmas": "Nadal",
+  "seo.christmasTitle": "Plans de Nadal a Catalunya | Tens pla?",
+  "seo.christmasDescription": "Pessebres vivents, fires de Nadal, concerts, tions i cavalcades de Reis: descobreix els plans de Nadal arreu de Catalunya amb Tens pla?.",
+  "christmas.eyebrow": "Aquest Nadal",
+  "christmas.title": "Plans de Nadal",
+  "christmas.intro": "Pessebres vivents, fires, concerts, tions i cavalcades de Reis arreu de Catalunya, fins al 6 de gener.",
+  "christmas.homeText": "Pessebres, fires de Nadal, tions, concerts i cavalcades de Reis. Tot el que passa aquestes festes, en un sol lloc.",
+  "christmas.homeCta": "Veure els plans de Nadal"
 }

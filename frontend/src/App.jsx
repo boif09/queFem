@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout.jsx';
 import { FavoritesPage } from './pages/FavoritesPage.jsx';
 import { FontsPage } from './pages/FontsPage.jsx';
+import { ChristmasPlansPage } from './pages/ChristmasPlansPage.jsx';
 import { DiscoveryLandingPage } from './pages/DiscoveryLandingPage.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { LocalAgendasPage } from './pages/LocalAgendasPage.jsx';
@@ -18,6 +19,8 @@ export function AppRoutes() {
           <Route index element={<HomePage />} />
           <Route path="avui" element={<DiscoveryLandingPage type="today" />} />
           <Route path="cap-de-setmana" element={<DiscoveryLandingPage type="weekend" />} />
+          <Route path="plans-de-nadal" element={<ChristmasPlansPage />} />
+          <Route path="planes-de-navidad" element={<ChristmasPlansPage />} />
           <Route path="plans" element={<PlansPage />} />
           <Route path="plans/:id" element={<PlanDetailPage />} />
           <Route path="preferits" element={<FavoritesPage />} />

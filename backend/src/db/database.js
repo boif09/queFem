@@ -5,6 +5,7 @@ import { isOutsideCatalonia } from '../location/cataloniaScope.js';
 import { distanceKm } from '../location/distance.js';
 import { isTemporallyInvalid } from '../quality/temporalCoherence.js';
 import { normalizeForFingerprint } from '../normalizers/text.normalizer.js';
+import { isChristmasPlan } from '../themes/christmas.js';
 
 export function openDatabase(databasePath, { readonly = false, configureJournal = true, fileMustExist = false } = {}) {
   if (!readonly && !fileMustExist) fs.mkdirSync(path.dirname(databasePath), { recursive: true });
@@ -20,6 +21,15 @@ export function openDatabase(databasePath, { readonly = false, configureJournal 
   ));
   db.function('normalize_location', { deterministic: true }, (value) => normalizeForFingerprint(value));
   db.function('distance_km', { deterministic: true }, distanceKm);
+  db.function(
+    'is_christmas_plan',
+    { deterministic: true },
+    (titleCa, titleEs, originalTitle, subtitleCa, subtitleEs, descriptionCa, descriptionEs, originalDescription) => (
+      isChristmasPlan({
+        titleCa, titleEs, originalTitle, subtitleCa, subtitleEs, descriptionCa, descriptionEs, originalDescription,
+      }) ? 1 : 0
+    ),
+  );
   db.function(
     'is_temporally_invalid',
     { deterministic: true },

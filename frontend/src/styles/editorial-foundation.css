@@ -965,3 +965,12 @@
 .site-header { padding-top: env(safe-area-inset-top); }
 .site-shell { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 .mobile-nav { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+
+/* Seasonal "Plans de Nadal" block on the home (1 December - 6 January) */
+.home-christmas { padding: 28px 0 0; }
+.home-christmas .christmas-promo { margin-top: 0; border-color: var(--color-red, #c8372d); }
+@media (max-width: 680px) {
+  .home-christmas { padding: 20px 0 0; }
+  .home-christmas .local-agenda-text { flex-basis: 100%; }
+  .home-christmas .local-agenda-cta { width: 100%; text-align: center; }
+}
